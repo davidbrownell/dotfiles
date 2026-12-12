@@ -1,4 +1,4 @@
-<!-- python_development Version: 0.10.0 -->
+<!-- python_development Version: 0.11.0 -->
 
 {{ include_configuration("all_development.md") }}
 
@@ -6,7 +6,8 @@
 Adhere to these conventions when writing python code.
 
 ## General
-Run `python`-related tasks using `uv`.
+- Run `python`-related tasks using `uv`; do not attempt to invoke `python` directly.
+- Private functionality (functions, classes, methods, etc.) must always be defined after public functionality, unless doing so results in errors.
 
 ## Naming
 Use these conventions when writing python code:
