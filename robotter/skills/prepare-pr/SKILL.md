@@ -2,7 +2,7 @@
 name: prepare-pr
 description: Prepare the current git branch for a future pull request by creating a branch off mainline if needed, generating an OKF file, committing outstanding changes, squashing all branch commits into one, writing a commit message in the `commit_emojis` format, and pushing to origin. Use when the user asks to prepare a branch/PR, squash and push, wrap up a branch, or get changes ready for review.
 metadata:
-    version: 0.1.0
+    version: 0.2.0
 ---
 
 # Prepare Branch for PR
@@ -147,9 +147,25 @@ Adding tests or docs alongside a feature is *not* sufficient reason; that is nor
 
 Each additional entry dilutes the subject and consumes characters, so keep the total to two if one truly will not do. Three or more is effectively never right — that signals the branch should be several commits, or the summary is too broad.
 
+### Attribute agents
+
+If an agent helped create the changes, end the message with one `Co-Authored-By` trailer per agent, in a single block separated from the body by a blank line:
+
+```
+Co-Authored-By: <agent name and model> <<agent email>>
+```
+
+Include the current agent if it contributed to the changes; running this skill alone does not count. Squashing discards the original messages, so also carry over every distinct `Co-Authored-By` trailer (human or agent) from the commits being squashed:
+
+```bash
+git log --format='%(trailers:key=Co-Authored-By)' <base>..HEAD
+```
+
+Use the attribution identity the agent's own configuration specifies; never invent a name or email. If agent involvement or an agent's identity is unknown, ask the user before running `Transform`.
+
 ### Transform
 
-Write the full message (subject, blank line, body) to a temp file, then let `commit_emojis` substitute the emoji:
+Write the full message (subject, blank line, body, and any trailers) to a temp file, then let `commit_emojis` substitute the emoji:
 
 ```bash
 PYTHONIOENCODING=utf-8 <commit_emojis> Transform <message-file>
