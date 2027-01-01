@@ -1,4 +1,4 @@
-<!-- python_development Version: 0.12.0 -->
+<!-- python_development Version: 0.13.0 -->
 
 {{ include_configuration("all_development.md") }}
 
@@ -73,3 +73,4 @@ Organize code in this order, unless doing so results in errors:
 Use these conventions when generating code comments or documentation.
 
 - Generate short docstrings.
+- Ensure that there is always a blank line after docstrings.
